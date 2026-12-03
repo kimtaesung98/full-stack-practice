@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>캘린더 — 습관 트래커</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#2F5BB7',
+        'success': '#1E6F50',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F2E5',
+        'on-success-container': '#0B3D29',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C7',
+        'on-warning-container': '#4A2900',
+        'evt-cobalt': '#1E469E',
+        'evt-pine': '#155B40',
+        'evt-amber': '#925300',
+        'evt-crimson': '#BA1A1A',
+        'evt-plum': '#6B4C9A',
+        'evt-teal': '#18757E',
+        'evt-coral': '#A8421D',
+        'evt-slate': '#505E82',
+        'light-primary': '#08429E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2F5BB7',
+        'light-on-primary-container': '#CED9FF',
+        'light-secondary': '#505E82',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C6D4FF',
+        'light-on-secondary-container': '#4D5B7F',
+        'light-tertiary': '#743600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#984900',
+        'light-on-tertiary-container': '#FFD0B4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B21',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E2',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FB',
+        'light-surface-container': '#EDEDF6',
+        'light-surface-container-high': '#E8E7F0',
+        'light-surface-container-highest': '#E2E2EA',
+        'light-on-surface': '#1A1B21',
+        'light-surface-variant': '#E0E2F0',
+        'light-on-surface-variant': '#434652',
+        'light-outline': '#747783',
+        'light-outline-variant': '#C3C6D4',
+        'light-inverse-surface': '#2F3036',
+        'light-inverse-on-surface': '#F0F0F8',
+        'light-inverse-primary': '#B1C5FF',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#002C71',
+        'dark-primary-container': '#2F5BB7',
+        'dark-on-primary-container': '#CED9FF',
+        'dark-secondary': '#B8C6F0',
+        'dark-on-secondary': '#212F51',
+        'dark-secondary-container': '#3B486C',
+        'dark-on-secondary-container': '#AAB8E1',
+        'dark-tertiary': '#FFB688',
+        'dark-on-tertiary': '#512400',
+        'dark-tertiary-container': '#984900',
+        'dark-on-tertiary-container': '#FFD0B4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111319',
+        'dark-on-background': '#E2E2EA',
+        'dark-surface': '#111319',
+        'dark-surface-dim': '#111319',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E14',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E1F25',
+        'dark-surface-container-high': '#282A30',
+        'dark-surface-container-highest': '#33343B',
+        'dark-on-surface': '#E2E2EA',
+        'dark-surface-variant': '#434652',
+        'dark-on-surface-variant': '#C3C6D4',
+        'dark-outline': '#8D909D',
+        'dark-outline-variant': '#434652',
+        'dark-inverse-surface': '#E2E2EA',
+        'dark-inverse-on-surface': '#2F3036',
+        'dark-inverse-primary': '#2E5AB6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans KR"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full flex justify-center bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-[375px] min-h-[884px] flex flex-col bg-light-surface dark:bg-dark-surface border-x border-light-outline-variant dark:border-dark-outline-variant relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+      <!-- Shared App Header -->
+      <header class="sticky top-0 z-20 h-14 px-gutter-md flex items-center justify-between bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="text-evt-cobalt font-label text-label-lg" aria-hidden="true">●</span>
+          <h1 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">습관 트래커</h1>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-success-container text-on-success-container" data-design-text-token="label-sm">● 동기화됨</span>
+          <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="라이트·다크 테마 전환" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+
+        <!-- Month Navigation + Add Event -->
+        <section class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" aria-label="이전 달" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+            </button>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">2026년 12월</h2>
+            <button type="button" aria-label="다음 달" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;add-event-sheet&#39;).classList.remove(&#39;hidden&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">일정 추가</span>
+          </button>
+        </section>
+
+        <!-- Filter Chips: 예정 / 지난 일정 / 달성 / 미달성 / 전체 -->
+        <section aria-label="일정 필터" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="selectFilter(this)" aria-pressed="true" class="filter-chip px-3 py-1 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm" data-design-text-token="label-sm">전체</button>
+          <button type="button" onclick="selectFilter(this)" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm" data-design-text-token="label-sm">예정</button>
+          <button type="button" onclick="selectFilter(this)" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm" data-design-text-token="label-sm">지난 일정</button>
+          <button type="button" onclick="selectFilter(this)" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm" data-design-text-token="label-sm">달성</button>
+          <button type="button" onclick="selectFilter(this)" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm" data-design-text-token="label-sm">미달성</button>
+        </section>
+
+        <!-- Month Calendar Grid -->
+        <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm">
+          <!-- Weekday headers -->
+          <div class="grid grid-cols-7 text-center pb-1.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-label text-label-sm text-light-error dark:text-dark-error" data-design-text-token="label-sm">일</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">월</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">화</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">수</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">목</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">금</span>
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">토</span>
+          </div>
+
+          <!-- 2026 Dec 1 is Tuesday -->
+          <div class="grid grid-cols-7 gap-1 pt-1.5 tabular-nums">
+            <div class="min-h-14 p-1 rounded bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="font-mono text-label-sm">29</span></div>
+            <div class="min-h-14 p-1 rounded bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="font-mono text-label-sm">30</span></div>
+
+            <!-- Dec 1 -->
+            <div class="min-h-14 p-1 rounded bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col gap-0.5">
+              <span class="font-mono text-label-sm" data-design-text-token="label-sm">1</span>
+              <div class="w-full h-1 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant overflow-hidden"><div class="h-full bg-light-primary dark:bg-dark-primary w-3/4"></div></div>
+              <span class="text-evt-cobalt text-label-sm leading-none" title="물 500ml">●</span>
+            </div>
+
+            <!-- Dec 2 (Today) -->
+            <div class="min-h-14 p-1 rounded bg-light-secondary-container dark:bg-dark-secondary-container border border-light-primary dark:border-dark-primary flex flex-col gap-0.5">
+              <span class="font-mono text-label-sm font-bold text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">2</span>
+              <div class="w-full h-1 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant overflow-hidden"><div class="h-full bg-light-primary dark:bg-dark-primary w-4/5"></div></div>
+              <div class="flex gap-0.5 text-label-sm leading-none">
+                <span class="text-evt-cobalt">●</span>
+                <span class="text-evt-pine">■</span>
+              </div>
+            </div>
+
+            <!-- Dec 3 -->
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5">
+              <span class="font-mono text-label-sm" data-design-text-token="label-sm">3</span>
+              <div class="w-full h-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+              <span class="text-evt-amber text-label-sm leading-none">▲</span>
+            </div>
+
+            <!-- Dec 4 -->
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5">
+              <span class="font-mono text-label-sm" data-design-text-token="label-sm">4</span>
+              <div class="w-full h-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+            </div>
+
+            <!-- Dec 5 -->
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5">
+              <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">5</span>
+              <div class="w-full h-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+              <span class="text-evt-plum text-label-sm leading-none">◆</span>
+            </div>
+
+            <!-- Dec 6 (Sun) -->
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5">
+              <span class="font-mono text-label-sm text-light-error dark:text-dark-error" data-design-text-token="label-sm">6</span>
+              <div class="w-full h-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+            </div>
+
+            <!-- Dec 7 - 12 -->
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">7</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">8</span><span class="text-evt-teal text-label-sm leading-none">♥</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">9</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">10</span><span class="text-evt-coral text-label-sm leading-none">✚</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">11</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">12</span></div>
+
+            <!-- Dec 13 - 19 -->
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm text-light-error dark:text-dark-error">13</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">14</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">15</span><span class="text-evt-cobalt text-label-sm leading-none">★</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">16</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">17</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">18</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">19</span></div>
+
+            <!-- Dec 20 - 26 (Dec 25 Holiday in red) -->
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm text-light-error dark:text-dark-error">20</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">21</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">22</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">23</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">24</span></div>
+            <div class="min-h-14 p-1 rounded bg-light-error-container dark:bg-dark-error-container flex flex-col gap-0.5">
+              <span class="font-mono text-label-sm font-bold text-light-on-error-container dark:text-dark-on-error-container" data-design-text-token="label-sm">25</span>
+              <span class="font-label text-label-sm text-light-on-error-container dark:text-dark-on-error-container leading-none" data-design-text-token="label-sm">성탄절</span>
+            </div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">26</span></div>
+
+            <!-- Dec 27 - 31 -->
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm text-light-error dark:text-dark-error">27</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">28</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">29</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">30</span></div>
+            <div class="min-h-14 p-1 rounded flex flex-col gap-0.5"><span class="font-mono text-label-sm">31</span><span class="text-evt-slate text-label-sm leading-none">▼</span></div>
+          </div>
+        </section>
+
+        <!-- Selected Day Events -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">12월 2일 (수) 일정</h3>
+          <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="text-evt-cobalt font-label text-label-lg" aria-hidden="true">●</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">아침 물 마시기 루틴</p>
+                <p class="font-mono text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">08:00 · 달성 완료</p>
+              </div>
+            </div>
+            <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-success-container text-on-success-container" data-design-text-token="label-sm">● 달성</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="text-evt-pine font-label text-label-lg" aria-hidden="true">■</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">저녁 공원 산책</p>
+                <p class="font-mono text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">19:30 · 예정</p>
+              </div>
+            </div>
+            <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container" data-design-text-token="label-sm">■ 예정</span>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Add-Event Bottom Sheet (interactive modal) -->
+      <div id="add-event-sheet" class="hidden absolute inset-0 z-30 bg-light-on-surface/40 dark:bg-dark-surface-container-lowest/70 flex items-end justify-center">
+        <div class="w-full rounded-t-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md shadow-xl">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">새 일정 추가해요</h3>
+            <button type="button" onclick="document.getElementById(&#39;add-event-sheet&#39;).classList.add(&#39;hidden&#39;)" aria-label="닫기" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">날짜</span>
+              <input type="date" value="2026-12-02" class="px-2.5 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-body-sm">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">시간 (선택)</span>
+              <input type="time" value="19:30" class="px-2.5 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-body-sm">
+            </label>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">일정 제목</span>
+            <input type="text" placeholder="예: 독서 모임" class="px-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-body-md">
+          </label>
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">색상 및 기호 (8종)</span>
+            <div class="grid grid-cols-4 gap-gutter-xs">
+              <button type="button" class="py-1.5 rounded border-2 border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center gap-1"><span class="text-evt-cobalt">●</span><span class="text-label-sm">파랑</span></button>
+              <button type="button" class="py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center gap-1"><span class="text-evt-pine">■</span><span class="text-label-sm">초록</span></button>
+              <button type="button" class="py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center gap-1"><span class="text-evt-amber">▲</span><span class="text-label-sm">황토</span></button>
+              <button type="button" class="py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center gap-1"><span class="text-evt-crimson">◆</span><span class="text-label-sm">빨강</span></button>
+              <button type="button" class="py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center gap-1"><span class="text-evt-plum">♥</span><span class="text-label-sm">보라</span></button>
+              <button type="button" class="py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center gap-1"><span class="text-evt-teal">✚</span><span class="text-label-sm">청록</span></button>
+              <button type="button" class="py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center gap-1"><span class="text-evt-coral">★</span><span class="text-label-sm">주황</span></button>
+              <button type="button" class="py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center gap-1"><span class="text-evt-slate">▼</span><span class="text-label-sm">회색</span></button>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;add-event-sheet&#39;).classList.add(&#39;hidden&#39;)" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg" data-design-text-token="label-lg">일정 저장하기</button>
+        </div>
+      </div>
+
+      <!-- Shared Bottom 5-Tab Navigation -->
+      <nav aria-label="하단 메뉴" class="sticky bottom-0 z-20 w-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-xs py-1.5 grid grid-cols-5">
+        <a href="../habits-tab/HabitsTab.html" class="flex flex-col items-center justify-center py-1 gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">습관</span>
+        </a>
+        <a href="../calendar-tab/CalendarTab.html" aria-current="page" class="flex flex-col items-center justify-center py-1 gap-0.5 text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-label-sm font-semibold" data-design-text-token="label-sm">캘린더</span>
+        </a>
+        <a href="../challenge-tab/ChallengeTab.html" class="flex flex-col items-center justify-center py-1 gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">emoji_events</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">챌린지</span>
+        </a>
+        <a href="../share-tab/ShareTab.html" class="flex flex-col items-center justify-center py-1 gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">share</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">공유</span>
+        </a>
+        <a href="../settings-tab/SettingsTab.html" class="flex flex-col items-center justify-center py-1 gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">설정</span>
+        </a>
+      </nav>
+
+    </div>
+  </div>
+  <script>
+    function selectFilter(el) {
+      document.querySelectorAll('.filter-chip').forEach(function(c) {
+        c.setAttribute('aria-pressed', 'false');
+        c.className = 'filter-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm';
+      });
+      el.setAttribute('aria-pressed', 'true');
+      el.className = 'filter-chip px-3 py-1 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm';
+    }
+  </script>
+
+
+</body></html>

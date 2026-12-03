@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>챌린지 — 습관 트래커</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#2F5BB7',
+        'success': '#1E6F50',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F2E5',
+        'on-success-container': '#0B3D29',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C7',
+        'on-warning-container': '#4A2900',
+        'evt-cobalt': '#1E469E',
+        'evt-pine': '#155B40',
+        'evt-amber': '#925300',
+        'evt-crimson': '#BA1A1A',
+        'evt-plum': '#6B4C9A',
+        'evt-teal': '#18757E',
+        'evt-coral': '#A8421D',
+        'evt-slate': '#505E82',
+        'light-primary': '#08429E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2F5BB7',
+        'light-on-primary-container': '#CED9FF',
+        'light-secondary': '#505E82',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C6D4FF',
+        'light-on-secondary-container': '#4D5B7F',
+        'light-tertiary': '#743600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#984900',
+        'light-on-tertiary-container': '#FFD0B4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B21',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E2',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FB',
+        'light-surface-container': '#EDEDF6',
+        'light-surface-container-high': '#E8E7F0',
+        'light-surface-container-highest': '#E2E2EA',
+        'light-on-surface': '#1A1B21',
+        'light-surface-variant': '#E0E2F0',
+        'light-on-surface-variant': '#434652',
+        'light-outline': '#747783',
+        'light-outline-variant': '#C3C6D4',
+        'light-inverse-surface': '#2F3036',
+        'light-inverse-on-surface': '#F0F0F8',
+        'light-inverse-primary': '#B1C5FF',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#002C71',
+        'dark-primary-container': '#2F5BB7',
+        'dark-on-primary-container': '#CED9FF',
+        'dark-secondary': '#B8C6F0',
+        'dark-on-secondary': '#212F51',
+        'dark-secondary-container': '#3B486C',
+        'dark-on-secondary-container': '#AAB8E1',
+        'dark-tertiary': '#FFB688',
+        'dark-on-tertiary': '#512400',
+        'dark-tertiary-container': '#984900',
+        'dark-on-tertiary-container': '#FFD0B4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111319',
+        'dark-on-background': '#E2E2EA',
+        'dark-surface': '#111319',
+        'dark-surface-dim': '#111319',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E14',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E1F25',
+        'dark-surface-container-high': '#282A30',
+        'dark-surface-container-highest': '#33343B',
+        'dark-on-surface': '#E2E2EA',
+        'dark-surface-variant': '#434652',
+        'dark-on-surface-variant': '#C3C6D4',
+        'dark-outline': '#8D909D',
+        'dark-outline-variant': '#434652',
+        'dark-inverse-surface': '#E2E2EA',
+        'dark-inverse-on-surface': '#2F3036',
+        'dark-inverse-primary': '#2E5AB6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans KR"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full flex justify-center bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-[375px] min-h-[884px] flex flex-col bg-light-surface dark:bg-dark-surface border-x border-light-outline-variant dark:border-dark-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+      <!-- Shared App Header -->
+      <header class="sticky top-0 z-20 h-14 px-gutter-md flex items-center justify-between bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="text-evt-cobalt font-label text-label-lg" aria-hidden="true">●</span>
+          <h1 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">습관 트래커</h1>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-success-container text-on-success-container" data-design-text-token="label-sm">● 동기화됨</span>
+          <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="라이트·다크 테마 전환" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+
+        <!-- Level & Points Card -->
+        <section class="rounded-md bg-light-primary-container text-light-on-primary dark:bg-dark-primary-container dark:text-dark-on-primary-container p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">나의 성장 단계</span>
+              <h2 class="font-headline text-headline-lg text-light-on-primary tabular-nums" data-design-text-token="headline-lg">★ Lv. 7 꾸준한 거북이</h2>
+            </div>
+            <div class="text-right">
+              <span class="font-mono text-headline-md text-light-on-primary tabular-nums" data-design-text-token="headline-md">1,480 P</span>
+              <p class="font-body text-body-sm text-light-on-primary" data-design-text-token="body-sm">다음 레벨까지 120 P</p>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-on-primary/20 overflow-hidden">
+            <div class="h-full bg-light-on-primary rounded-full w-[82%]"></div>
+          </div>
+        </section>
+
+        <!-- Achievement Badge Grid -->
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">달성 배지</h3>
+            <span class="font-mono text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 / 6 획득했어요</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3 flex flex-col items-center text-center gap-1">
+              <span class="w-10 h-10 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-evt-cobalt flex items-center justify-center text-title-md">★</span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">첫 걸음</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">달성</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3 flex flex-col items-center text-center gap-1">
+              <span class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center text-title-md">●</span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">7일 연속</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">달성</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3 flex flex-col items-center text-center gap-1">
+              <span class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center text-title-md">▲</span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">새벽 루틴</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">달성</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3 flex flex-col items-center text-center gap-1">
+              <span class="w-10 h-10 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-evt-plum flex items-center justify-center text-title-md">♥</span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">100회 달성</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">달성</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-3 flex flex-col items-center text-center gap-1">
+              <span class="w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center text-title-md">◆</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">30일 완주</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">진행 중</span>
+            </div>
+            <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-3 flex flex-col items-center text-center gap-1">
+              <span class="w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center text-title-md">■</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">완벽한 주간</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">미달성</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Per-Habit Goal Challenges -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">습관별 목표 챌린지</h3>
+
+          <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="text-evt-cobalt" aria-hidden="true">●</span>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">물 마시기 500ml</span>
+              </div>
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-md">18 / 21일</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+              <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary w-[86%]"></div>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">3일만 더 채우면 21일 습관 형성 챌린지를 완료해요.</p>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="text-evt-amber" aria-hidden="true">▲</span>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">책 15쪽 읽기</span>
+              </div>
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-md">9 / 14일</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+              <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary w-[64%]"></div>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">2주 연속 독서 목표의 절반을 넘었어요.</p>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="text-evt-pine" aria-hidden="true">■</span>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">가벼운 산책 20분</span>
+              </div>
+              <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">5 / 30일</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+              <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary w-[17%]"></div>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">한 달 걷기 챌린지를 막 시작했어요.</p>
+          </article>
+        </section>
+
+      </main>
+
+      <!-- Shared Bottom 5-Tab Navigation -->
+      <nav aria-label="하단 메뉴" class="sticky bottom-0 z-20 w-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-xs py-1.5 grid grid-cols-5">
+        <a href="../habits-tab/HabitsTab.html" class="flex flex-col items-center justify-center py-1 gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">습관</span>
+        </a>
+        <a href="../calendar-tab/CalendarTab.html" class="flex flex-col items-center justify-center py-1 gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">캘린더</span>
+        </a>
+        <a href="../challenge-tab/ChallengeTab.html" aria-current="page" class="flex flex-col items-center justify-center py-1 gap-0.5 text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+          <span class="font-label text-label-sm font-semibold" data-design-text-token="label-sm">챌린지</span>
+        </a>
+        <a href="../share-tab/ShareTab.html" class="flex flex-col items-center justify-center py-1 gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">share</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">공유</span>
+        </a>
+        <a href="../settings-tab/SettingsTab.html" class="flex flex-col items-center justify-center py-1 gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">설정</span>
+        </a>
+      </nav>
+
+    </div>
+  </div>
+
+
+</body></html>
