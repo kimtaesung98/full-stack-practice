@@ -1,0 +1,360 @@
+/* 자동 생성 파일 — 직접 고치지 마세요.
+ * 원본: design/tokens.json  ·  다시 만들기: npm run tokens
+ */
+
+:root {
+  --font-sans: "Noto Sans KR", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-icon: "Material Symbols Outlined";
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --type-display-lg-family: var(--font-sans);
+  --type-display-lg-size: 36px;
+  --type-display-lg-line: 44px;
+  --type-display-lg-tracking: -0.5px;
+  --type-display-lg-weight: 700;
+  --type-display-lg-mobile-family: var(--font-sans);
+  --type-display-lg-mobile-size: 28px;
+  --type-display-lg-mobile-line: 36px;
+  --type-display-lg-mobile-tracking: -0.4px;
+  --type-display-lg-mobile-weight: 700;
+  --type-headline-lg-family: var(--font-sans);
+  --type-headline-lg-size: 24px;
+  --type-headline-lg-line: 32px;
+  --type-headline-lg-tracking: -0.3px;
+  --type-headline-lg-weight: 700;
+  --type-headline-md-family: var(--font-sans);
+  --type-headline-md-size: 20px;
+  --type-headline-md-line: 28px;
+  --type-headline-md-tracking: -0.2px;
+  --type-headline-md-weight: 700;
+  --type-title-md-family: var(--font-sans);
+  --type-title-md-size: 16px;
+  --type-title-md-line: 24px;
+  --type-title-md-tracking: -0.1px;
+  --type-title-md-weight: 600;
+  --type-body-md-family: var(--font-sans);
+  --type-body-md-size: 14px;
+  --type-body-md-line: 22px;
+  --type-body-md-tracking: 0px;
+  --type-body-md-weight: 400;
+  --type-body-sm-family: var(--font-sans);
+  --type-body-sm-size: 12px;
+  --type-body-sm-line: 18px;
+  --type-body-sm-tracking: 0px;
+  --type-body-sm-weight: 400;
+  --type-label-lg-family: var(--font-sans);
+  --type-label-lg-size: 14px;
+  --type-label-lg-line: 20px;
+  --type-label-lg-tracking: 0px;
+  --type-label-lg-weight: 600;
+  --type-label-sm-family: var(--font-sans);
+  --type-label-sm-size: 11px;
+  --type-label-sm-line: 16px;
+  --type-label-sm-tracking: 0.1px;
+  --type-label-sm-weight: 500;
+  --type-mono-md-family: var(--font-mono);
+  --type-mono-md-size: 13px;
+  --type-mono-md-line: 18px;
+  --type-mono-md-tracking: 0px;
+  --type-mono-md-weight: 500;
+  --space-0: 0px;
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-sm-plus: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-page-margin: var(--space-md);
+  --space-section: var(--space-lg);
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-dialog: 16px;
+  --radius-sheet: 24px;
+  --radius-pill: 9999px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-control-sm: 28px;
+  --size-control-md: 36px;
+  --size-control-check: 24px;
+  --size-touch-min: 44px;
+  --size-app-bar: 56px;
+  --size-nav-bar: 56px;
+  --size-screen-mobile: 375px;
+  --size-screen-desktop: 1280px;
+  --size-screen-dialog-max: 384px;
+  --border-width-default: 1px;
+  --border-width-selected: 2px;
+  --elevation-none: none;
+  --elevation-overlay: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --motion-state-change-duration: 100ms;
+  --motion-state-change-easing: ease-out;
+  --motion-surface-enter-duration: 220ms;
+  --motion-surface-enter-easing: cubic-bezier(0.2, 0, 0, 1);
+  --motion-surface-exit-duration: 150ms;
+  --motion-surface-exit-easing: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* 라이트 (기본) */
+:root {
+  color-scheme: light;
+  --color-primary: #08429E;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #2F5BB7;
+  --color-on-primary-container: #CED9FF;
+  --color-secondary: #505E82;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #C6D4FF;
+  --color-on-secondary-container: #4D5B7F;
+  --color-tertiary: #743600;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #984900;
+  --color-on-tertiary-container: #FFD0B4;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+  --color-background: #FAF8FF;
+  --color-on-background: #1A1B21;
+  --color-surface: #FAF8FF;
+  --color-surface-dim: #D9D9E2;
+  --color-surface-bright: #FAF8FF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F3F3FB;
+  --color-surface-container: #EDEDF6;
+  --color-surface-container-high: #E8E7F0;
+  --color-surface-container-highest: #E2E2EA;
+  --color-on-surface: #1A1B21;
+  --color-surface-variant: #E0E2F0;
+  --color-on-surface-variant: #434652;
+  --color-outline: #747783;
+  --color-outline-variant: #C3C6D4;
+  --color-inverse-surface: #2F3036;
+  --color-inverse-on-surface: #F0F0F8;
+  --color-inverse-primary: #B1C5FF;
+  --color-success: #1E6F50;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #D6F2E5;
+  --color-on-success-container: #0B3D29;
+  --color-warning: #9A5B00;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFE8C7;
+  --color-on-warning-container: #4A2900;
+  --color-event-cobalt: #1E469E;
+  --color-event-pine: #155B40;
+  --color-event-amber: #925300;
+  --color-event-crimson: #BA1A1A;
+  --color-event-plum: #6B4C9A;
+  --color-event-teal: #18757E;
+  --color-event-coral: #A8421D;
+  --color-event-slate: #505E82;
+  --color-scrim: rgb(26 27 33 / 0.4);
+}
+
+/* 다크: 사용자가 직접 고른 경우 */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-primary: #B1C5FF;
+  --color-on-primary: #002C71;
+  --color-primary-container: #2F5BB7;
+  --color-on-primary-container: #CED9FF;
+  --color-secondary: #B8C6F0;
+  --color-on-secondary: #212F51;
+  --color-secondary-container: #3B486C;
+  --color-on-secondary-container: #AAB8E1;
+  --color-tertiary: #FFB688;
+  --color-on-tertiary: #512400;
+  --color-tertiary-container: #984900;
+  --color-on-tertiary-container: #FFD0B4;
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-error-container: #93000A;
+  --color-on-error-container: #FFDAD6;
+  --color-background: #111319;
+  --color-on-background: #E2E2EA;
+  --color-surface: #111319;
+  --color-surface-dim: #111319;
+  --color-surface-bright: #37393F;
+  --color-surface-container-lowest: #0C0E14;
+  --color-surface-container-low: #1A1B21;
+  --color-surface-container: #1E1F25;
+  --color-surface-container-high: #282A30;
+  --color-surface-container-highest: #33343B;
+  --color-on-surface: #E2E2EA;
+  --color-surface-variant: #434652;
+  --color-on-surface-variant: #C3C6D4;
+  --color-outline: #8D909D;
+  --color-outline-variant: #434652;
+  --color-inverse-surface: #E2E2EA;
+  --color-inverse-on-surface: #2F3036;
+  --color-inverse-primary: #2F5BB7;
+  --color-success: #7DD8AE;
+  --color-on-success: #003824;
+  --color-success-container: #0F5139;
+  --color-on-success-container: #B6F0D2;
+  --color-warning: #FFB95C;
+  --color-on-warning: #462A00;
+  --color-warning-container: #6E4100;
+  --color-on-warning-container: #FFDDB3;
+  --color-event-cobalt: #B1C5FF;
+  --color-event-pine: #7DD8AE;
+  --color-event-amber: #FFB95C;
+  --color-event-crimson: #FFB4AB;
+  --color-event-plum: #D6BBFF;
+  --color-event-teal: #7FD4DD;
+  --color-event-coral: #FFB59C;
+  --color-event-slate: #B8C6F0;
+  --color-scrim: rgb(12 14 20 / 0.7);
+}
+
+/* 다크: 고르지 않았으면 기기 설정을 따라가요 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --color-primary: #B1C5FF;
+    --color-on-primary: #002C71;
+    --color-primary-container: #2F5BB7;
+    --color-on-primary-container: #CED9FF;
+    --color-secondary: #B8C6F0;
+    --color-on-secondary: #212F51;
+    --color-secondary-container: #3B486C;
+    --color-on-secondary-container: #AAB8E1;
+    --color-tertiary: #FFB688;
+    --color-on-tertiary: #512400;
+    --color-tertiary-container: #984900;
+    --color-on-tertiary-container: #FFD0B4;
+    --color-error: #FFB4AB;
+    --color-on-error: #690005;
+    --color-error-container: #93000A;
+    --color-on-error-container: #FFDAD6;
+    --color-background: #111319;
+    --color-on-background: #E2E2EA;
+    --color-surface: #111319;
+    --color-surface-dim: #111319;
+    --color-surface-bright: #37393F;
+    --color-surface-container-lowest: #0C0E14;
+    --color-surface-container-low: #1A1B21;
+    --color-surface-container: #1E1F25;
+    --color-surface-container-high: #282A30;
+    --color-surface-container-highest: #33343B;
+    --color-on-surface: #E2E2EA;
+    --color-surface-variant: #434652;
+    --color-on-surface-variant: #C3C6D4;
+    --color-outline: #8D909D;
+    --color-outline-variant: #434652;
+    --color-inverse-surface: #E2E2EA;
+    --color-inverse-on-surface: #2F3036;
+    --color-inverse-primary: #2F5BB7;
+    --color-success: #7DD8AE;
+    --color-on-success: #003824;
+    --color-success-container: #0F5139;
+    --color-on-success-container: #B6F0D2;
+    --color-warning: #FFB95C;
+    --color-on-warning: #462A00;
+    --color-warning-container: #6E4100;
+    --color-on-warning-container: #FFDDB3;
+    --color-event-cobalt: #B1C5FF;
+    --color-event-pine: #7DD8AE;
+    --color-event-amber: #FFB95C;
+    --color-event-crimson: #FFB4AB;
+    --color-event-plum: #D6BBFF;
+    --color-event-teal: #7FD4DD;
+    --color-event-coral: #FFB59C;
+    --color-event-slate: #B8C6F0;
+    --color-scrim: rgb(12 14 20 / 0.7);
+  }
+}
+
+/* 움직임 줄이기 설정이면 0ms */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-state-change-duration: 0ms;
+    --motion-surface-enter-duration: 0ms;
+    --motion-surface-exit-duration: 0ms;
+  }
+}
+
+.type-display-lg {
+  font-family: var(--type-display-lg-family);
+  font-size: var(--type-display-lg-size);
+  line-height: var(--type-display-lg-line);
+  letter-spacing: var(--type-display-lg-tracking);
+  font-weight: var(--type-display-lg-weight);
+}
+
+.type-display-lg-mobile {
+  font-family: var(--type-display-lg-mobile-family);
+  font-size: var(--type-display-lg-mobile-size);
+  line-height: var(--type-display-lg-mobile-line);
+  letter-spacing: var(--type-display-lg-mobile-tracking);
+  font-weight: var(--type-display-lg-mobile-weight);
+}
+
+.type-headline-lg {
+  font-family: var(--type-headline-lg-family);
+  font-size: var(--type-headline-lg-size);
+  line-height: var(--type-headline-lg-line);
+  letter-spacing: var(--type-headline-lg-tracking);
+  font-weight: var(--type-headline-lg-weight);
+}
+
+.type-headline-md {
+  font-family: var(--type-headline-md-family);
+  font-size: var(--type-headline-md-size);
+  line-height: var(--type-headline-md-line);
+  letter-spacing: var(--type-headline-md-tracking);
+  font-weight: var(--type-headline-md-weight);
+}
+
+.type-title-md {
+  font-family: var(--type-title-md-family);
+  font-size: var(--type-title-md-size);
+  line-height: var(--type-title-md-line);
+  letter-spacing: var(--type-title-md-tracking);
+  font-weight: var(--type-title-md-weight);
+}
+
+.type-body-md {
+  font-family: var(--type-body-md-family);
+  font-size: var(--type-body-md-size);
+  line-height: var(--type-body-md-line);
+  letter-spacing: var(--type-body-md-tracking);
+  font-weight: var(--type-body-md-weight);
+}
+
+.type-body-sm {
+  font-family: var(--type-body-sm-family);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  letter-spacing: var(--type-body-sm-tracking);
+  font-weight: var(--type-body-sm-weight);
+}
+
+.type-label-lg {
+  font-family: var(--type-label-lg-family);
+  font-size: var(--type-label-lg-size);
+  line-height: var(--type-label-lg-line);
+  letter-spacing: var(--type-label-lg-tracking);
+  font-weight: var(--type-label-lg-weight);
+}
+
+.type-label-sm {
+  font-family: var(--type-label-sm-family);
+  font-size: var(--type-label-sm-size);
+  line-height: var(--type-label-sm-line);
+  letter-spacing: var(--type-label-sm-tracking);
+  font-weight: var(--type-label-sm-weight);
+}
+
+.type-mono-md {
+  font-family: var(--type-mono-md-family);
+  font-size: var(--type-mono-md-size);
+  line-height: var(--type-mono-md-line);
+  letter-spacing: var(--type-mono-md-tracking);
+  font-weight: var(--type-mono-md-weight);
+}

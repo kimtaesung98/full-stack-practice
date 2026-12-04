@@ -1,0 +1,25 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--size-app-bar);
+  padding: 0 var(--space-page-margin);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-surface);
+  border-bottom: var(--border-width-default) solid var(--color-outline-variant);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.mark {
+  color: var(--color-event-cobalt);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}

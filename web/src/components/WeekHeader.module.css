@@ -1,0 +1,24 @@
+/* 카드 안쪽 여백(space-md)과 맞춰 체크 칸 바로 위에 오게 해요 */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 calc(var(--space-md) + var(--border-width-default));
+  color: var(--color-on-surface-variant);
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, var(--size-control-check));
+  gap: var(--space-xs);
+  text-align: center;
+}
+.days span {
+  white-space: nowrap;
+  /* '오늘'이 칸보다 넓어도 줄바꿈 없이 가운데 */
+  display: flex;
+  justify-content: center;
+}
+.today {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold) !important;
+}

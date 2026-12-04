@@ -1,0 +1,26 @@
+.seg {
+  display: inline-flex;
+  padding: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-container);
+}
+.btn {
+  position: relative;
+  padding: var(--space-xs) var(--space-sm-plus);
+  border-radius: var(--radius-pill);
+  color: var(--color-on-surface-variant);
+  transition: background-color var(--motion-state-change-duration) var(--motion-state-change-easing);
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--size-touch-min);
+  transform: translateY(-50%);
+}
+.on {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}

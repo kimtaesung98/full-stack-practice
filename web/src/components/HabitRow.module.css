@@ -1,0 +1,53 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  border: var(--border-width-default) solid var(--color-outline-variant);
+}
+.head,
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  flex: 1;
+}
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+.week {
+  color: var(--color-on-surface-variant);
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, var(--size-control-check));
+  gap: var(--space-xs);
+}
+.renameForm {
+  flex: 1;
+  min-width: 0;
+}
+.renameInput {
+  width: 100%;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-control);
+  border: var(--border-width-default) solid var(--color-primary);
+  background: var(--surface-input);
+}
