@@ -1,0 +1,110 @@
+/* 전역 기본값 — 값은 모두 tokens.css 변수에서 가져와요 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+  font-size: var(--type-body-md-size);
+  line-height: var(--type-body-md-line);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: var(--border-width-selected) solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.material-symbols-outlined {
+  font-family: var(--font-icon);
+  font-weight: normal;
+  font-style: normal;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 화면 읽기 프로그램에만 읽히는 글 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 모드에 따라 고르는 토큰이 다른 곳 (Stitch 원본 그대로) ----------
+ * 예: 카드 배경은 라이트에서 surface-container-lowest, 다크에서 surface-container-low */
+:root {
+  --surface-card: var(--color-surface-container-lowest);
+  --surface-input: var(--color-surface-container-lowest);
+  --ring-today: var(--color-primary-container);
+  --bar-today: var(--color-primary-container);
+  --text-quiet: var(--color-on-surface-variant);
+}
+:root[data-theme='dark'] {
+  --surface-card: var(--color-surface-container-low);
+  --surface-input: var(--color-surface-container);
+  --ring-today: var(--color-primary);
+  --bar-today: var(--color-primary);
+  --text-quiet: var(--color-outline);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --surface-card: var(--color-surface-container-low);
+    --surface-input: var(--color-surface-container);
+    --ring-today: var(--color-primary);
+    --bar-today: var(--color-primary);
+    --text-quiet: var(--color-outline);
+  }
+}

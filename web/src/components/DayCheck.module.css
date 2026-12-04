@@ -1,0 +1,33 @@
+.check {
+  position: relative;
+  width: var(--size-control-check);
+  height: var(--size-control-check);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  border: var(--border-width-default) solid transparent;
+  transition: background-color var(--motion-state-change-duration) var(--motion-state-change-easing);
+}
+/* 위아래로 누르는 영역을 넓혀요 (옆 칸과 겹치지 않게 가로는 칸 간격까지만) */
+.check::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--space-xs) / -2);
+  right: calc(var(--space-xs) / -2);
+  top: 50%;
+  height: var(--size-touch-min);
+  transform: translateY(-50%);
+}
+.on {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.off {
+  background: var(--color-surface-container);
+  border-color: var(--color-outline-variant);
+  color: var(--color-on-surface-variant);
+}
+.today {
+  box-shadow: 0 0 0 var(--border-width-selected) var(--ring-today);
+}

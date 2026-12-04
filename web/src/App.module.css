@@ -1,0 +1,20 @@
+/* 375px 모바일 기준 화면. 넓은 화면에서는 가운데에 놓고 양옆 선을 그어요 */
+.frame {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  background: var(--color-background);
+}
+.app {
+  width: 100%;
+  max-width: var(--size-screen-mobile);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+}
+@media (min-width: 376px) {
+  .app {
+    border-inline: var(--border-width-default) solid var(--color-outline-variant);
+  }
+}

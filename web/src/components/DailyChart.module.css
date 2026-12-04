@@ -1,0 +1,80 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  border: var(--border-width-default) solid var(--color-outline-variant);
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.sub {
+  font-family: var(--font-sans);
+  color: var(--color-on-surface-variant);
+}
+.chart {
+  display: grid;
+  align-items: end;
+  height: 140px;
+  padding-top: var(--space-sm);
+}
+.wide {
+  gap: var(--space-sm);
+}
+.narrow {
+  gap: 2px;
+}
+.col {
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+}
+.track {
+  position: relative;
+  flex: 1;
+  width: 100%;
+}
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+  background: var(--color-primary);
+  transition: height var(--motion-surface-enter-duration) var(--motion-surface-enter-easing);
+}
+.narrow .bar {
+  border-radius: 2px 2px 0 0;
+}
+.barLow {
+  background: var(--color-secondary-container);
+}
+.barToday {
+  background: var(--bar-today);
+}
+.value {
+  color: var(--color-on-surface-variant);
+}
+.axis {
+  color: var(--text-quiet);
+  white-space: nowrap;
+  min-height: var(--type-label-sm-line);
+  /* 30·90일은 라벨이 칸보다 넓어서 가운데 기준으로 넘치게 둬요 */
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.todayText {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
